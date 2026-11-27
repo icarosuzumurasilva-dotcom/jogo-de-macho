@@ -1,48 +1,77 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game de Macho</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Tela principal do jogo -->
+  <main id="jogo" class="jogo">
 
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+    <!-- Cabeçalho: nome do jogo e status -->
+    <header class="cabecalho">
+      <h1 class="titulo">Game de Macho</h1>
+      <div class="status">
+        <span id="rodadaAtual" class="status-item">Rodada 1/6</span>
+        <span id="pontosJogador" class="status-item">Você: 0</span>
+        <span id="pontosBot" class="status-item">Bot: 0</span>
       </div>
-    </div>
+    </header>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Área do desafio: o que precisa ser feito na rodada -->
+    <section class="desafio" aria-live="polite">
+      <p id="textoDesafio" class="texto-desafio">Arraste a peça certa e escolha a mistura de cores!</p>
+      <p id="textoTentativas" class="texto-tentativas">Tentativas: 3</p>
+    </section>
+
+    <!-- Palco: personagem + área de montagem -->
+    <section class="palco">
+      <!-- Personagem feita com formas -->
+      <div class="personagem" aria-label="Personagem para vestir">
+        <div id="cabeca" class="cabeca"></div>
+        <div id="corpo" class="corpo"></div>
+        <div id="pernas" class="pernas"></div>
+        <!-- Peça aplicada aparece aqui -->
+        <div id="pecaAplicada" class="peca-aplicada" aria-hidden="true"></div>
+      </div>
+
+      <!-- Área onde ficam as peças para arrastar -->
+      <div id="areaPecas" class="area-pecas">
+        <p class="instrucao-pecas">Peças de roupa:</p>
+        <div id="listaPecas" class="lista-pecas">
+          <!-- As peças são criadas pelo JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Paleta de cores para escolher a mistura -->
+    <section class="paleta" aria-label="Paleta de cores">
+      <p class="instrucao-paleta">Escolha a mistura de cores:</p>
+      <div id="opcoesCores" class="opcoes-cores">
+        <!-- As opções são criadas pelo JavaScript -->
+      </div>
+    </section>
+
+    <!-- Mensagem de feedback (acerto/erro) -->
+    <section id="feedback" class="feedback" aria-live="assertive"></section>
+
+    <!-- Botão de avançar / reiniciar -->
+    <section class="acoes">
+      <button id="botaoAvancar" class="botao" type="button" disabled>Avançar</button>
+      <button id="botaoReiniciar" class="botao botao-secundario" type="button">Reiniciar</button>
+    </section>
+
+    <!-- Tela final -->
+    <section id="telaFinal" class="tela-final escondido" aria-live="polite">
+      <h2 id="tituloFinal" class="titulo-final">Fim de jogo!</h2>
+      <p id="resultadoFinal" class="resultado-final"></p>
+      <button id="botaoJogarNovamente" class="botao" type="button">Jogar novamente</button>
+    </section>
+
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>

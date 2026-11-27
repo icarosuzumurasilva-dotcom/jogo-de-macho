@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "game-de-macho",
+  "title": "Game de Macho",
+  "author": "Icaro Suzumura",
+  "authorClass": "8A",
+  "discipline": "Artes",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["artes", "cores", "mistura de cores", "moda", "estilo"],
+  "description": "Jogo educativo de Artes onde o jogador monta looks escolhendo a mistura de cores certa para cada peça de roupa, competindo com um bot que vai ficando mais difícil a cada rodada.",
+  "instructions": "Escolha uma peça de roupa, depois escolha a mistura de cores que forma a cor pedida. Você tem 3 tentativas por peça. Vença o bot fazendo mais pontos em 6 rodadas.",
+  "duration": "2 a 4 minutos",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-27"
 }
